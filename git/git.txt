@@ -59,5 +59,4 @@ git config --global user.email pavlisen@gmail.com
  вибираемо "publish to github"
  перше натиснення  може запрости  авторизацию 
  тоди треба натиснути другий раз
- git remote add origin https://github.com.javascript-p63-kirill.git
-git push -u origin main
+https://github.com/chaus94/java-script-P63-kirill.git
