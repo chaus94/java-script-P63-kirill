@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS-html</title>
+</head>
+<body>
+    <h1>взаемодния javascript з елементами html </h1>
+<input type="number" id="num1" step="1" />
++
+<input type="number" id="num2" step="1" />
+<button onclick="sum()">+</button>
+<button onclick="subtract()">-</button>
+<button onclick="divide()">/</button>
+<button onclick="multiply()">*</button>
+<button onclick="power()">**</button>
+
+
+<span id="result"></span>
+    <p>
+        найпростиший спосиб взаемодияти з елементом це задает   йому  атримут айди при цьому
+        зварнення до цього елемента буде анагичним як до зминной з
+        тим же именем
+    </p>
+    <script>
+function getNumbers() {
+    let x = parseInt(num1.value);
+    let y = parseInt(num2.value);
+
+    if (Number.isNaN(x) || Number.isNaN(y)) {
+        result.innerText = "Введіть два цілі числа";
+        return null;
+    }
+
+    return { x, y };
+}
+
+function sum() {
+    let numbers = getNumbers();
+    if (!numbers) return;
+
+    result.innerText = `${numbers.x} + ${numbers.y} = ${numbers.x + numbers.y}`;
+}
+
+function subtract() {
+    let numbers = getNumbers();
+    if (!numbers) return;
+
+    result.innerText = `${numbers.x} - ${numbers.y} = ${numbers.x - numbers.y}`;
+}
+
+function divide() {
+    let numbers = getNumbers();
+    if (!numbers) return;
+
+    if (numbers.y === 0) {
+        result.innerText = "Ділити на нуль неможливо";
+        return;
+    }
+
+    result.innerText = `${numbers.x} / ${numbers.y} = ${numbers.x / numbers.y}`;
+}
+
+function multiply() {
+    let numbers = getNumbers();
+    if (!numbers) return;
+
+    result.innerText = `${numbers.x} * ${numbers.y} = ${numbers.x * numbers.y}`;
+}
+
+function power() {
+    let numbers = getNumbers();
+    if (!numbers) return;
+
+    result.innerText = `${numbers.x} ** ${numbers.y} = ${numbers.x ** numbers.y}`;
+}
+/*
+!numbers означает «если numbers равен null или другое ложное значение»:
+
+Функция getNumbers() может вернуть null, например, если одно из чисел не введено. Поэтому:
+
+!numbers — проверка: числа не получены;
+return — сразу завершить выполнение функции.
+Эквивалентно:
+
+
+*/
+
+  /*
+  инженерний експоненцийний формат чисел
+  1.23E3
+  мантиса - цифра числа записани так що кома була
+  писля першой цифри 
+  експонента - ступинь числа 10 на яку слид домножити
+  1.23Е3 = 1.23 * 10**3 = 1230
+  1.23Е-3 = 1.23 * 10**-3 = 0.00123
+  10000000 - 1е8
+
+
+
+дз. створити сторинку яка виводитиме одразу 
+все операции з числами 
+е два поля для введення чисел та одна кнопка коли 
+кнопка натскаеш виводятся результати 
+всих операций з введеними числами кожна з нового 
+рядка 
+2 3 >
+2 + 3 =
+2 - 3 = -1
+...
+  */
+  
+  
+  
+  
+  </script>
+
+</body>
+</html>

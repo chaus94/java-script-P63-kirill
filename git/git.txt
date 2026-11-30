@@ -109,9 +109,18 @@ intro <              >merge
              conflict 
 
 
+
+
+             
+
+
 git init
 git add .
 git commit -m "назва комиту"
 git branch -M main
 git remote add origin https://github.com/chaus94/java-script-P63-kirill.git
 git push -u origin main
+
+Коміт: 7911b35
+Гілка: main
+Remote: origin
