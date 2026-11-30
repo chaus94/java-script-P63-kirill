@@ -100,6 +100,18 @@ conflict
 
 Стан віддаленого файлу    Стан локального файлу
 
-              Підсумковий результат  
+              Підсумковий результат 
+
+у редактори можно вибрати або один з вариантив або обидва або доредагувати файл.
+
+              edit
+intro <              >merge
+             conflict 
 
 
+git init
+git add .
+git commit -m "назва комиту"
+git branch -M main
+git remote add origin https://github.com/chaus94/java-script-P63-kirill.git
+git push -u origin main
