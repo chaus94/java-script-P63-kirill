@@ -4,6 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arrays</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        th,
+        td {
+            border: 1px solid #888;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #dce6f1;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e8f1fa;
+        }
+
+        #taskdiv {
+            overflow-x: auto;
+        }
+    </style>
 </head>
 <body>
     <h1>множенни дани масиви обекти</h1>
@@ -17,6 +55,7 @@
         обекти поеднують ризнотипни дани до единого блоку наприклад
         назву справи ии важливисть час на який вона запланована тощо.
     </p>
+    <div id="taskdiv"></div>
     <script>
      var object = { // обект помищуються в фигупни дужки
         // в середени яких задаються пари ключ-значення
@@ -30,28 +69,41 @@
        "time finish": "19:00",
        // значення без лапок - це числа та деяки инши типи
        duration: 60,
-    }
+    };
     var arr = [1, 2, 3, 4, 5 // масиви помищуються в квадратни дужки
     // в середени яких задаються елементи масиву
     // значення можуть бути ризних типив в тому числи обекта      obj, 
-    
     ];
-    <div id="taskdiv"></div>
     // але для практичних целей масиви мистять одни типи даних
     var tasks = [
-        { name: "виконати домашне завдання", important: "висока", "time start": "18:00", "time finish": "19:00", duration: 60 },
+        { name: "виконати домашне завдання", important: "висока", "time start": "18:00", "time finish": "19:00", duration: "60 хв" },
 
-        { name: "погуляти з собакою", important: "середня", "time start": "19:00", "time finish": "19:30", duration: 30 },
+        { name: "погуляти з собакою", important: "середня", "time start": "19:00", "time finish": "19:30", duration: "30 хв" },
 
-        { name: "приготувати вечерю", important: "висока", "time start": "19:30", "time finish": "20:00", duration: 45 },
+        { name: "приготувати вечерю", important: "висока", "time start": "19:30", "time finish": "20:00", duration: "30 хв" },
 ];
-    
-// доступ до елементив масиву здийснюеться за индексом у []
-   taskdiv.innerHTML = tasks[0].name + " " + tasks[0].importance + "<br>" +
-   tasks[1].name + " " + tasks[1].importance + "<br>" +
-   tasks[2].name + " " + tasks[2].importance;
-   //дз доповнити команду виведення перелику справ вивести вси дани про справу 
-   //+ час завершення тривалисть. *стилизувати пид таблицю через css*
+
+    var table = "<table>" +
+        "<thead><tr>" +
+        "<th>Справа</th>" +
+        "<th>Важливість</th>" +
+        "<th>Час початку</th>" +
+        "<th>Час завершення</th>" +
+        "<th>Тривалість</th>" +
+        "</tr></thead><tbody>";
+
+    for (var i = 0; i < tasks.length; i++) {
+        table += "<tr>" +
+            "<td>" + tasks[i].name + "</td>" +
+            "<td>" + tasks[i].important + "</td>" +
+            "<td>" + tasks[i]["time start"] + "</td>" +
+            "<td>" + tasks[i]["time finish"] + "</td>" +
+            "<td>" + tasks[i].duration + "</td>" +
+            "</tr>";
+    }
+
+    table += "</tbody></table>";
+    document.getElementById("taskdiv").innerHTML = table;
     </script>
 </body>
 </html>
