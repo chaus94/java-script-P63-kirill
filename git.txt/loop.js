@@ -33,6 +33,69 @@ function create() {
     }
 }
 
+function getPositiveInteger() {
+    var number = Number(input1.value);
+
+    if (!Number.isInteger(number) || number < 1) {
+        div4.innerHTML = "Введіть додатне ціле число";
+        return null;
+    }
+
+    return number;
+}
+
+function createMultiplication() {
+    var number = getPositiveInteger();
+    if (number === null) {
+        return;
+    }
+
+    var operator = document.getElementById("arithmeticOperator").value;
+    div4.innerHTML = "";
+    for (let i = 1; i <= 10; i++) {
+        var result;
+        switch (operator) {
+            case "+":
+                result = number + i;
+                break;
+            case "-":
+                result = number - i;
+                break;
+            case "/":
+                result = Number((number / i).toFixed(2));
+                break;
+            default:
+                result = number * i;
+        }
+        div4.innerHTML += `<div>${number} ${operator} ${i} = ${result}</div>`;
+    }
+}
+
+function createPythagoras() {
+    var size = getPositiveInteger();
+    if (size === null) {
+        return;
+    }
+
+    var table = "<table border='1' cellpadding='5'><thead><tr><th></th>";
+
+    for (let i = 1; i <= size; i++) {
+        table += `<th>${i}</th>`;
+    }
+    table += "</tr></thead><tbody>";
+
+    for (let row = 1; row <= size; row++) {
+        table += `<tr><th>${row}</th>`;
+        for (let column = 1; column <= size; column++) {
+            table += `<td>${row * column}</td>`;
+        }
+        table += "</tr>";
+    }
+
+    table += "</tbody></table>";
+    div4.innerHTML = table;
+}
+
 /*
 д.з зробити генератор таблици множення 
 a) користувач вводить число виводиться вси його добутки 

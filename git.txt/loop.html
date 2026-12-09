@@ -18,8 +18,16 @@
     <div id="div1"></div>
     <div id="div2"></div>
 
-    <p>скилки елементив створити? <input type="number" id="input1">
+    <p>Введіть число:
+        <input type="number" id="input1" oninput="createMultiplication()">
+        <select id="arithmeticOperator" onchange="createMultiplication()">
+            <option value="+">+</option>
+            <option value="-">−</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+        </select>
         <button onclick="create()">OK</button>
+        <button onclick="createPythagoras()">Таблиця Піфагора</button>
     </p>
     <div id="div3"></div>
     <div id="div4"></div>
