@@ -87,9 +87,11 @@
     <button onclick="checkPassword()">Перевірити пароль</button>
     <button onclick="diagnostics()">Медична діагностика</button>
     <button onclick="cost()">стоит</button>
+    <button onclick="fanSpeed()">Розрахувати охолодження процесора</button>
 
 
     <script>
+      
         function diagnostics() {
             const t = Number(prompt('Введіть температуру тіла'));
             if (t < 35.0) {
@@ -122,7 +124,25 @@
             }
         }
 
-        
+          function fanSpeed() {
+            const temperatureInput = prompt('Введіть температуру процесора');
+            const temperature = Number(temperatureInput);
+
+            if (temperatureInput === null || temperatureInput.trim() === '' || !Number.isFinite(temperature)) {
+                alert('Будь ласка, введіть коректну температуру.');
+            } else if (temperature < 50) {
+                alert('Охолодження не потрібне.');
+            } else if (temperature <= 65) {
+                alert('Тихе охолодження (мала швидкість).');
+            } else if (temperature <= 75) {
+                alert('Середнє охолодження.');
+            } else if (temperature <= 90) {
+                alert('Інтенсивне охолодження.');
+            } else {
+                alert('Вимикання від живлення.');
+            }
+        }
+
 
 
         function checkPassword() {
@@ -134,7 +154,7 @@
             }
         }
     </script>
-/*
+<p>/*
 Д.З. Скласти програму, що розраховує швидкість роботи вентилятора охолодження в залежності від температури процесора:
 до 50 градусів: охолодження не потрібне
 50..65 градусів: тихе охолодження (мала швидкість)
@@ -143,7 +163,7 @@
 понад 90 градусів — вимикання від живлення.
 Користувачу пропонується ввести температуру процесора, після цього видається результат.
 */
-
+</p>
 
 </body>
 
