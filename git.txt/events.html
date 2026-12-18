@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>events</title>
+</head>
+
+<body>
+    <h1>Події</h1>
+    <p>
+        подии у програмування це повидомлення про певни змини
+        що видбуваються протягом роботи програми подии подляються
+        за багатьмя ознаками и становлять великий набир
+        наприкладж прдии ui натиснення кнопок миши клавиш
+        клавиатури рух миши тощо те що походить вид корустувача
+        людина подии життевого циклу проходяит тоди коли програма проходить певни етапи запуск прорисовка готовнисти до
+        прийосу ui подаий завершення
+    </p>
+    <p>
+        обробники слухави listeners подий скрипти що запускаються
+        при надходженни подтт для того щоб стати обробником
+        скрипт мае пидписатиь на подию
+    </p>
+    <ul>
+        <li>за допомогою атрибута тега: &lt;button onclick="..."&gt;</li>
+        <li>за допомогою властивості елемента: elem.onclick = ...</li>
+        <li>за допомогою підписки: elem.addEventListener("click", ...)</li>
+    </ul>
+    <div style="width: 100px;height: 100px;border: 1px solid black;" onclick="alert('click detected')">не тикай у мене
+    </div>
+    <div style="width: 100px;height: 100px;border: 1px solid black;" id="block2">не наводься на мене</div>
+    <div style="width: 100px;height: 100px;border: 1px solid black;background-size: contain;background-repeat: no-repeat;background-position: center;"
+        id="block3">наведи на мене</div>
+    <div style="width: 900px;height: 500px;border: 1px solid black;">
+        <div style="margin:100px 0 0 50px;width:50px;height:50px;border-radius:50%;background-color:blue;" id="block4">
+        </div>
+    </div>
+    <p id="gameStatus"></p>
+    <p id="intervalInfo"></p>
+
+    <script>
+        const startingInterval = 2000;
+        const intervalStep = 20;
+        const totalHits = startingInterval / intervalStep;
+        const minimumMovementDelay = 250;
+        const block4 = document.getElementById("block4");
+        const gameStatus = document.getElementById("gameStatus");
+        const intervalInfo = document.getElementById("intervalInfo");
+        let interval = startingInterval;
+        let movementTimer;
+        let gameWon = false;
+
+        function updateStatus() {
+            const hitsLeft = Math.ceil(interval / intervalStep);
+            const completedHits = totalHits - hitsLeft;
+            const progress = completedHits / totalHits;
+
+            gameStatus.textContent = `Влучень до перемоги: ${hitsLeft}`;
+            intervalInfo.textContent = `Поточний інтервал: ${interval} мс`;
+
+            const fontSize = Math.round(18 + progress * 36);
+            gameStatus.style.fontSize = `${fontSize}px`;
+            gameStatus.style.transition = "font-size 0.2s ease";
+        }
+
+        function scheduleMove() {
+            movementTimer = setTimeout(move, Math.max(minimumMovementDelay, interval));
+        }
+
+        function move() {
+            const x = Math.round(Math.random() * 850);
+            const y = Math.round(Math.random() * 450);
+            block4.style.margin = `${y}px 0 0 ${x}px`;
+            scheduleMove();
+        }
+
+        updateStatus();
+        move();
+
+        block4.addEventListener("mouseenter", function () {
+            if (gameWon) return;
+
+            interval = Math.max(0, interval - intervalStep);
+            clearTimeout(movementTimer);
+
+            if (interval === 0) {
+                gameWon = true;
+                intervalInfo.textContent = `Поточний інтервал: 0 мс`;
+                gameStatus.textContent = "Ви виграли!";
+                gameStatus.style.fontSize = "56px";
+                block4.style.pointerEvents = "none";
+
+                setTimeout(function () {
+                    interval = startingInterval;
+                    gameWon = false;
+                    block4.style.pointerEvents = "auto";
+                    updateStatus();
+                    scheduleMove();
+                }, 1500);
+                return;
+            }
+
+            updateStatus();
+            move();
+        });
+
+        const block3 = document.getElementById("block3");
+        block3.addEventListener("mouseover", function () {
+            block3.style["background-image"] = "url('angry.webp')";
+        });
+
+        block3.onmouseleave = function () {
+            block3.style["background-image"] = "none";
+        };
+    </script>
+
+    
+</body>
+
+</html>

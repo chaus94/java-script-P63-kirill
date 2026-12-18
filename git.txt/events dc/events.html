@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>events</title>
+</head>
+
+<body>
+    <h1>Події</h1>
+    <p>
+        подии у програмування це повидомлення про певни змини
+        що видбуваються протягом роботи програми подии подляються
+        за багатьмя ознаками и становлять великий набир
+        наприкладж прдии ui натиснення кнопок миши клавиш
+        клавиатури рух миши тощо те що походить вид корустувача
+        людина подии життевого циклу проходяит тоди коли програма проходить певни етапи запуск прорисовка готовнисти до
+        прийосу ui подаий завершення
+    </p>
+    <p>
+        обробники слухави listeners подий скрипти що запускаються
+        при надходженни подтт для того щоб стати обробником
+        скрипт мае пидписатиь на подию
+    </p>
+    <ul>
+        <li>за допомогою атрибута тега: &lt;button onclick="..."&gt;</li>
+        <li>за допомогою властивості елемента: elem.onclick = ...</li>
+        <li>за допомогою підписки: elem.addEventListener("click", ...)</li>
+    </ul>
+    <div style="width: 100px;height: 100px;border: 1px solid black;" onclick="alert('click detected')">не тикай у мене
+    </div>
+    <div style="width: 100px;height: 100px;border: 1px solid black;" id="block2">не наводься на мене</div>
+    <div style="width: 100px;height: 100px;border: 1px solid black;background-size: contain;background-repeat: no-repeat;background-position: center;"
+        id="block3">наведи на мене</div>
+    <div style="width: 900px;height: 500px;border: 1px solid black;">
+        <div style="margin:100px 0 0 50px;width:50px;height:50px;border-radius:50%;background-color:blue;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;"
+            id="block4">0</div>
+    </div>
+    <p id="gameStatus"></p>
+
+    <script>
+        let count = 0;
+        const gameStatus = document.getElementById("gameStatus");
+        const movementTimer = setInterval(function () {
+            let x = Math.round(Math.random() * 850);
+            let y = Math.round(Math.random() * 450);
+            block4.style.margin = `${y}px 0 0 ${x}px`;
+        }, 1000);
+
+        block4.onclick = function () {
+            if (count >= 100) return;
+            count++;
+            block4.textContent = count;
+
+            if (count === 100) {
+                gameStatus.textContent = "Game win!";
+                clearInterval(movementTimer);
+                block4.style.pointerEvents = "none";
+            }
+        };
+
+        block3.addEventListener('mouseover', function () {
+            block3.style['background-image'] = "url('../angry.webp')";
+        });
+
+        block3.onmouseleave = function () {
+            block3.style['background-image'] = "none";
+        }
+    </script>
+</body>
+
+</html>
