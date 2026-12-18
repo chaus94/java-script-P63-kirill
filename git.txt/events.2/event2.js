@@ -12,7 +12,7 @@
 /* б) Звернення до елементів починається тоді, коли
 подається подія життєвого циклу про готовність всього документа */
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     /* В обробнику даної події доступні всі елементи сторінки,
     незалежно від порядку їх оголошення. */
     movegates();
@@ -37,4 +37,73 @@ function movegates() {
 
     gate.style['margin-left'] = gatesLeft + 'px';
     setTimeout(movegates, 100);
+}
+
+let ballTop = 450;
+let ballVelocity = 2;
+let ballMoving = false;
+
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space' && !ballMoving) {
+        e.preventDefault();
+        document.getElementById('result').textContent = '';
+        ballMoving = true;
+        moveBall();
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'KeyD' && !ballMoving) {
+        moveBallHorizontally(10);
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'KeyA' && !ballMoving) {
+        moveBallHorizontally(-10);
+    }
+});
+
+function moveBallHorizontally(distance) {
+    const ball = document.getElementById('ball');
+    const field = document.getElementById('field');
+
+    if (!ball || !field) {
+        console.error('Не знайдено м’яч або поле.');
+        return;
+    }
+
+    const currentLeft = parseFloat(getComputedStyle(ball).left);
+    const maxLeft = field.clientWidth - ball.offsetWidth;
+    const nextLeft = Math.max(0, Math.min(maxLeft, currentLeft + distance));
+    ball.style.left = nextLeft + 'px';
+}
+
+function moveBall() {
+    const ball = document.getElementById('ball');
+    const gate = document.getElementById('gates');
+    const result = document.getElementById('result');
+
+    if (!ball || !gate || !result) {
+        console.error('Не знайдено м’яч, ворота або поле результату.');
+        ballMoving = false;
+        return;
+    }
+
+    ballTop -= ballVelocity;
+    ball.style.top = ballTop + 'px';
+
+    const ballRect = ball.getBoundingClientRect();
+    const gateRect = gate.getBoundingClientRect();
+
+    if (ballRect.top <= gateRect.bottom) {
+        const hit = ballRect.right > gateRect.left && ballRect.left < gateRect.right;
+        result.textContent = hit ? 'GOAL!' : 'NO GOAL!';
+        ballTop = 450;
+        ball.style.top = ballTop + 'px';
+        ballMoving = false;
+        return;
+    }
+
+    setTimeout(moveBall, 1);
 }
