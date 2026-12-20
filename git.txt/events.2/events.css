@@ -11,6 +11,28 @@
     text-align: center;
     font-weight: bold;
 }
+#controls,
+#statistics {
+    margin: 8px 0;
+}
+#controls button {
+    margin-right: 5px;
+}
+.strength-button.active {
+    border: 2px solid green;
+    background-color: lightgreen;
+    font-weight: bold;
+}
+#strength-statistics {
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+#strength-statistics th,
+#strength-statistics td {
+    border: 1px solid #777;
+    padding: 4px 10px;
+    text-align: center;
+}
 #gates {
     box-sizing: border-box;
     border: 2px solid gainsboro;

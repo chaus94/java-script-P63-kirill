@@ -9,6 +9,49 @@
 <body>
     <h1>Події, частина 2</h1>
     <p id="result" aria-live="polite"></p>
+    <div id="controls">
+        <span>Сила удару:</span>
+        <button type="button" class="strength-button" data-strength="1">1 — слабкий</button>
+        <button type="button" class="strength-button active" data-strength="2">2 — середній</button>
+        <button type="button" class="strength-button" data-strength="3">3 — сильний</button>
+        <button type="button" id="reset-statistics">Скинути статистику</button>
+    </div>
+    <div id="statistics">
+        <strong>Статистика:</strong>
+        Влучень: <span id="total-hits">0</span>,
+        промахів: <span id="total-misses">0</span>,
+        спроб: <span id="total-attempts">0</span>
+    </div>
+    <table id="strength-statistics">
+        <thead>
+            <tr>
+                <th>Сила</th>
+                <th>Влучень</th>
+                <th>Промахів</th>
+                <th>Спроб</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-strength-row="1">
+                <td>Слабкий (1)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+            <tr data-strength-row="2">
+                <td>Середній (2)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+            <tr data-strength-row="3">
+                <td>Сильний (3)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+        </tbody>
+    </table>
     <div id="field">
         <div id="gates">
             <img src="tour.jpeg" alt="tour">

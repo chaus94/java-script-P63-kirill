@@ -15,10 +15,88 @@
 document.addEventListener('DOMContentLoaded', function () {
     /* В обробнику даної події доступні всі елементи сторінки,
     незалежно від порядку їх оголошення. */
+    setupStatistics();
     movegates();
 });
 let gatesLeft = 450;
 let gatesVelocity = 10;
+
+const strikeSpeeds = {
+    1: 2,
+    2: 4,
+    3: 7
+};
+
+let selectedStrength = 2;
+const statistics = {
+    1: { hits: 0, misses: 0 },
+    2: { hits: 0, misses: 0 },
+    3: { hits: 0, misses: 0 }
+};
+
+function setupStatistics() {
+    document.querySelectorAll('.strength-button').forEach(function(button) {
+        button.addEventListener('click', function() {
+            selectStrength(Number(button.dataset.strength));
+        });
+    });
+
+    document.getElementById('reset-statistics').addEventListener('click', resetStatistics);
+    renderStatistics();
+}
+
+function selectStrength(strength) {
+    if (!Object.prototype.hasOwnProperty.call(strikeSpeeds, strength) || ballMoving) {
+        return;
+    }
+
+    selectedStrength = strength;
+    document.querySelectorAll('.strength-button').forEach(function(button) {
+        button.classList.toggle('active', Number(button.dataset.strength) === strength);
+    });
+}
+
+function recordAttempt(hit) {
+    if (hit) {
+        statistics[selectedStrength].hits++;
+    } else {
+        statistics[selectedStrength].misses++;
+    }
+    renderStatistics();
+}
+
+function resetStatistics() {
+    Object.values(statistics).forEach(function(stat) {
+        stat.hits = 0;
+        stat.misses = 0;
+    });
+    renderStatistics();
+}
+
+function renderStatistics() {
+    let totalHits = 0;
+    let totalMisses = 0;
+
+    Object.entries(statistics).forEach(function(entry) {
+        const strength = entry[0];
+        const stat = entry[1];
+        const attempts = stat.hits + stat.misses;
+        const row = document.querySelector('[data-strength-row="' + strength + '"]');
+
+        if (row) {
+            row.querySelector('.hits').textContent = stat.hits;
+            row.querySelector('.misses').textContent = stat.misses;
+            row.querySelector('.attempts').textContent = attempts;
+        }
+
+        totalHits += stat.hits;
+        totalMisses += stat.misses;
+    });
+
+    document.getElementById('total-hits').textContent = totalHits;
+    document.getElementById('total-misses').textContent = totalMisses;
+    document.getElementById('total-attempts').textContent = totalHits + totalMisses;
+}
 
 
 function movegates() {
@@ -49,6 +127,18 @@ document.addEventListener('keydown', function(e) {
         document.getElementById('result').textContent = '';
         ballMoving = true;
         moveBall();
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    const strengthKeys = {
+        Digit1: 1,
+        Digit2: 2,
+        Digit3: 3
+    };
+
+    if (Object.prototype.hasOwnProperty.call(strengthKeys, e.code)) {
+        selectStrength(strengthKeys[e.code]);
     }
 });
 
@@ -90,6 +180,7 @@ function moveBall() {
         return;
     }
 
+    ballVelocity = strikeSpeeds[selectedStrength];
     ballTop -= ballVelocity;
     ball.style.top = ballTop + 'px';
 
@@ -99,6 +190,7 @@ function moveBall() {
     if (ballRect.top <= gateRect.bottom) {
         const hit = ballRect.right > gateRect.left && ballRect.left < gateRect.right;
         result.textContent = hit ? 'GOAL!' : 'NO GOAL!';
+        recordAttempt(hit);
         ballTop = 450;
         ball.style.top = ballTop + 'px';
         ballMoving = false;
