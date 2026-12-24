@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>events-2</title>
+    <link rel="stylesheet" href="events.css">
+</head>
+<body>
+    <h1>Події, частина 2</h1>
+    <p id="result" aria-live="polite"></p>
+    <div id="controls">
+        <span>Сила удару:</span>
+        <button type="button" class="strength-button" data-strength="1">1 — слабкий</button>
+        <button type="button" class="strength-button active" data-strength="2">2 — середній</button>
+        <button type="button" class="strength-button" data-strength="3">3 — сильний</button>
+        <button type="button" id="reset-statistics">Скинути статистику</button>
+    </div>
+    <div id="statistics">
+        <strong>Статистика:</strong>
+        Влучень: <span id="total-hits">0</span>,
+        промахів: <span id="total-misses">0</span>,
+        спроб: <span id="total-attempts">0</span>
+    </div>
+    <table id="strength-statistics">
+        <thead>
+            <tr>
+                <th>Сила</th>
+                <th>Влучень</th>
+                <th>Промахів</th>
+                <th>Спроб</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-strength-row="1">
+                <td>Слабкий (1)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+            <tr data-strength-row="2">
+                <td>Середній (2)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+            <tr data-strength-row="3">
+                <td>Сильний (3)</td>
+                <td class="hits">0</td>
+                <td class="misses">0</td>
+                <td class="attempts">0</td>
+            </tr>
+        </tbody>
+    </table>
+    <div id="field">
+        <div id="gates">
+            <img src="tour.jpeg" alt="tour">
+        </div>
+        <div id="ball">
+            <img src="ball.webp" alt="М'яч">
+        </div>
+    </div>
+
+    <div id="gates-metrics" aria-live="polite">
+        <strong>Метрики елемента gates:</strong>
+        <div class="metrics-grid">
+            <span>clientWidth = <b data-metric="clientWidth">0</b></span>
+            <span>clientHeight = <b data-metric="clientHeight">0</b></span>
+            <span>offsetWidth = <b data-metric="offsetWidth">0</b></span>
+            <span>offsetHeight = <b data-metric="offsetHeight">0</b></span>
+            <span>scrollWidth = <b data-metric="scrollWidth">0</b></span>
+            <span>scrollHeight = <b data-metric="scrollHeight">0</b></span>
+            <span>scrollLeft = <b data-metric="scrollLeft">0</b></span>
+            <span>scrollTop = <b data-metric="scrollTop">0</b></span>
+            <span>offsetLeft = <b data-metric="offsetLeft">0</b></span>
+            <span>offsetTop = <b data-metric="offsetTop">0</b></span>
+            <span>offsetParent = <b data-metric="offsetParent">-</b></span>
+            <span>marginLeft = <b data-metric="marginLeft">0</b></span>
+            <span>marginTop = <b data-metric="marginTop">0</b></span>
+            <span>marginRight = <b data-metric="marginRight">0</b></span>
+            <span>marginBottom = <b data-metric="marginBottom">0</b></span>
+            <span>getBoundingClientRect.x = <b data-metric="rectX">0</b></span>
+            <span>getBoundingClientRect.y = <b data-metric="rectY">0</b></span>
+            <span>getBoundingClientRect.top = <b data-metric="rectTop">0</b></span>
+            <span>getBoundingClientRect.right = <b data-metric="rectRight">0</b></span>
+            <span>getBoundingClientRect.bottom = <b data-metric="rectBottom">0</b></span>
+            <span>getBoundingClientRect.left = <b data-metric="rectLeft">0</b></span>
+            <span>getBoundingClientRect.width = <b data-metric="rectWidth">0</b></span>
+            <span>getBoundingClientRect.height = <b data-metric="rectHeight">0</b></span>
+        </div>
+    </div>
+
+    <script src="events.js"></script>
+/*
+Д.З. До гри "влуч у ворота" додати статистику:
+спроб: кількість влучань, кількість промахів
+* розширити статистику на різні "сили" ударів
+*/
+
+</body>
+</html>

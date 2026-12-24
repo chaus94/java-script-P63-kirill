@@ -1,0 +1,90 @@
+#field {
+    position: relative;
+    box-sizing: border-box;
+    border: 2px solid green;
+    background-color: greenyellow;
+    width: 1000px;
+    height: 500px;
+}
+#result {
+    min-height: 1.5em;
+    text-align: center;
+    font-weight: bold;
+}
+#controls,
+#statistics {
+    margin: 8px 0;
+}
+#controls button {
+    margin-right: 5px;
+}
+.strength-button.active {
+    border: 2px solid green;
+    background-color: lightgreen;
+    font-weight: bold;
+}
+#strength-statistics {
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+#strength-statistics th,
+#strength-statistics td {
+    border: 1px solid #777;
+    padding: 4px 10px;
+    text-align: center;
+}
+#gates {
+    box-sizing: border-box;
+    border: 2px solid gainsboro;
+    background-color: greenyellow;
+    width: 100px;
+    height: 35px;
+    margin-top: 10px;
+    margin-left: 450px;
+}
+#gates img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#gates-metrics {
+    box-sizing: border-box;
+    width: 1000px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 2px solid #777;
+    background-color: #f5f5f5;
+}
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 14px;
+    margin-top: 8px;
+    font-family: monospace;
+}
+
+#ball {
+    position: absolute;
+    top: 450px;
+    left: calc(50% - 20px);
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 2px solid greenyellow;
+    border-radius: 50%;
+    background-color: greenyellow;
+    width: 40px;
+    height: 40px;
+}
+#ball img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 160%;
+    height: 160%;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+}
